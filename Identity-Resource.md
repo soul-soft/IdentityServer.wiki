@@ -9,7 +9,7 @@
 
 ## IApiScope
 
-api资源范围，派生自IScope
+api资源范围，派生自IScope，用于给api进行分组
 
 ## IApiResource
 
@@ -17,7 +17,7 @@ api资源范围，派生自IScope
 
 ## IIdentityResource
 
-用于表示身份资源，如：实名信息，地址信息
+用于表示身份资源，如：实名信息，地址信息。IIdentityResource本身也是IIdentityScope，即scope
 
 ## Exampl
 
