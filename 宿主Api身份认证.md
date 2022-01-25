@@ -4,14 +4,8 @@
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddIdentityServer(o =>
-        {
-            o.Issuer = "microsoft";
-            o.TokenValidations.ValidateScope = true;
-            o.TokenValidations.Scope = "api,openid";
-        })
+builder.Services.AddIdentityServer()
         .AddPasswordGrantValidator<PasswordGrantValidator>()
-        .AddExtensionGrantValidator<MyExtensionGrantValidator>()
         .AddProfileService<ProfileService>()
         .AddInMemoryStores(setup =>
         {
