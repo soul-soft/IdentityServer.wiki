@@ -26,6 +26,6 @@ var app = builder.Build();
 app.UseHttpsRedirection();
 app.UseIdentityServer();
 app.MapControllers()
-    .RequireAuthorization(IdentityServerAuthDefaults.PolicyName);
+    .RequireAuthorization(IdentityServerAuthDefaults.PolicyName);//使用identityserver注册的认证方案
 app.Run();
 ```
