@@ -1,5 +1,10 @@
+
+## 说明
+
 对于托管IdentityServer的宿主服务的身份认证，IdentityServer提前注册了一个身份认证方案。
 
+
+## 启用方式
 ``` C#
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
