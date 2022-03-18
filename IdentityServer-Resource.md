@@ -1,74 +1,67 @@
+## 资源
 
-## IScope
+ApiScope：ApiScope资源，用于给api分组
 
-代指资源的范围
+ApiResource：Api资源，当token的类型为Reference时，需要定义一个ApiResource
 
-## IIdentityScope
+IdentityResource：身份资源
 
-身份资源范围，派生自IScope
+资源名称必须唯一，否则会出现意想不到的问题，目前暂未添加验证
 
-## IApiScope
+## 范围（Scope）
 
-api资源范围，派生自IScope，用于给api进行分组
+ApiScope：定义一个apiscope，用于给api分组
 
-## IApiResource
-
-用于表示api资源,如：订单api，物流api。当access_token的类型为reference时才需要定义IApiResource
-
-## IIdentityResource
-
-用于表示身份资源，如：实名信息，地址信息。IIdentityResource本身也是IIdentityScope，即scope
-
-## 总结
-
-1. IApiResource和IIdentityResource都表示idenityserver服务器资源，一个代表身份资源，一个代表api资源,都可以授予claimType。
-2. IIdentityResource代表一个身份资源，同时也是一个IIdentityScope，即IScope。
-3. IApiScope用于给IApiResource分组，同时IApiScope是一个IScope
-4. IApiResource代表一个api资源，可以通过IApiScope对IApiResource进行分组，IApiScope和IApiResource是多对多的关系。
+IdentityResource:定义一个identityScope
 
 ## 案例
 
-``` C#
-new ApiScope("api")
-{
-    UserClaims = new string[]{ JwtClaimTypes.Role}
-}
-```
-> 定义一个apiscope,授予role的claim的许可
+1. 定义一个ApiScope
 
-``` C#
-new IdentityResource("openid")
-{
-    UserClaims = new string[]
-    {
-        JwtClaimTypes.Subject
-    }
-}
-```
-> 定义一个身份资源，同时也定义了一个scope，并授予sub的claim的许可
+   ```C#
+   new ApiScope("public-apis")
+   {    
+       
+   }
+   ```
 
-``` C#
- new Client("client")
- {
-     AllowedGrantTypes = new []
-     {
-         "myGrant",GrantTypes.Password
-     },
-     ClientSecrets = new ISecret[]
-     {
-         new Secret("secret".Sha512())
-     },
-     //AccessTokenType=AccessTokenType.Reference,
-     AllowedScopes = new[]
-     {
-         "api",
-         "openid",
-     }
- }
-```
-> 定义一个客户端，授予api和openid两个scope
+2. 定义一个api资源，并放到"public-apis"范围中(ApiScope和ApiResource直接是多对多的关系)
 
+   ```C#
+   new ApiResource("order-api")
+   {
+        Scopes = new string[]
+        {
+            "public-apis",
+        }
+   }
+   ```
 
+3. 定义一个身份资源，并授予claimType，身份资源同时也是scope资源
 
+   ```C#
+   new IdentityResource("openid")
+   {
+       ClaimTypes = 
+       {
+           JwtClaimTypes.Subject //允许向拥有改范围的客户端的token签发JwtClaimTypes.Subject类型的Claim
+       }
+   }
+   ```
 
+4. 定义一个客户端
 
+   ```
+   new Client
+   {
+       ClientId = "app",
+       AllowedGrantTypes = new []
+       {
+       	GrantTypes.Password
+       },
+       AllowedScopes = 
+       {
+       	"public-apis","openid"
+       }
+   }
+   ```
